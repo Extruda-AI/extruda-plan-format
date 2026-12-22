@@ -4,8 +4,8 @@ Chosen by Extruda on 2026-12-22.
 
 | Part | Licence | SPDX | Text |
 |---|---|---|---|
-| SPEC.md, TYPES.md, CHANGELOG.md, README.md, LICENSING.md, examples/ | Creative Commons Attribution 4.0 International | `CC-BY-4.0` | [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt) |
-| schema/, reader/ | Apache License 2.0 | `Apache-2.0` | [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) |
+| SPEC.md, TYPES.md, CHANGELOG.md, README.md, LICENSING.md, examples/ | Creative Commons Attribution 4.0 International | `CC-BY-4.0` | [LICENSE-CC-BY](LICENSE-CC-BY) |
+| schema/, reader/ | Apache License 2.0 | `Apache-2.0` | [LICENSE-APACHE](LICENSE-APACHE) |
 
 **Why.**
 - **CC-BY-4.0** lets anyone copy and adapt the spec, commercially too, as long as they give

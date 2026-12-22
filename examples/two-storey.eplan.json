@@ -1,0 +1,111 @@
+{
+  "format": "extruda.plan",
+  "version": "1.51.0",
+  "meta": {
+    "generator": "hand-written example",
+    "units": "meters",
+    "coordinate_system": "image: origin top-left, +x right, +y down, meters",
+    "notes": "Two storeys read from one 1200 x 900 px sheet at 100 px/m. The source image fixes the frame: H = 900 / 100 = 9.0 m."
+  },
+  "scale": { "pixels_per_meter": 100.0, "unit_system": "metric", "method": "user", "confidence": 1.0 },
+  "source": { "filename": "house.png", "image_width_px": 1200, "image_height_px": 900 },
+  "levels": [
+    {
+      "id": "level_0",
+      "name": "Ground Floor",
+      "elevation_m": 0.0,
+      "ceiling_height_m": 2.7,
+      "walls": [
+        { "id": "g_north", "type": "exterior", "thickness_m": 0.3, "height_m": 2.7, "source": "user",
+          "polyline": [ { "x": 1.0, "y": 1.0 }, { "x": 9.0, "y": 1.0 } ] },
+        { "id": "g_east", "type": "exterior", "thickness_m": 0.3, "height_m": 2.7, "source": "user",
+          "polyline": [ { "x": 9.0, "y": 1.0 }, { "x": 9.0, "y": 7.0 } ] },
+        { "id": "g_south_west", "type": "exterior", "thickness_m": 0.3, "height_m": 2.7, "source": "user",
+          "polyline": [ { "x": 9.0, "y": 7.0 }, { "x": 1.0, "y": 7.0 }, { "x": 1.0, "y": 1.0 } ] },
+        { "id": "g_spine", "type": "interior", "thickness_m": 0.15, "source": "user",
+          "polyline": [ { "x": 5.0, "y": 1.0 }, { "x": 5.0, "y": 7.0 } ] },
+        { "id": "g_kitchen", "type": "partition", "thickness_m": 0.1, "source": "user",
+          "polyline": [ { "x": 5.0, "y": 4.0 }, { "x": 9.0, "y": 4.0 } ] }
+      ],
+      "openings": [
+        { "id": "g_front_door", "type": "door", "wall_id": "g_south_west", "position_m": 5.0,
+          "width_m": 1.0, "height_m": 2.1, "sill_height_m": 0.0, "hinge": "end", "swing": "right" },
+        { "id": "g_living_window", "type": "window", "wall_id": "g_north", "position_m": 2.0,
+          "width_m": 1.5, "height_m": 1.3, "sill_height_m": 0.9 },
+        { "id": "g_hall_door", "type": "door", "wall_id": "g_spine", "position_m": 4.5,
+          "width_m": 0.8, "height_m": 2.1, "sill_height_m": 0.0 },
+        { "id": "g_kitchen_opening", "type": "opening", "wall_id": "g_kitchen", "position_m": 1.0,
+          "width_m": 1.2, "height_m": 2.1, "sill_height_m": 0.0 }
+      ],
+      "rooms": [
+        { "id": "g_living", "type": "living", "name": "Living room",
+          "polygon": [ { "x": 1.0, "y": 1.0 }, { "x": 5.0, "y": 1.0 }, { "x": 5.0, "y": 7.0 }, { "x": 1.0, "y": 7.0 } ],
+          "area_m2": 24.0, "centroid": { "x": 3.0, "y": 4.0 }, "is_outdoor": false, "floor_material": "oak" },
+        { "id": "g_kitchen_room", "type": "kitchen", "name": "Kitchen",
+          "polygon": [ { "x": 5.0, "y": 1.0 }, { "x": 9.0, "y": 1.0 }, { "x": 9.0, "y": 4.0 }, { "x": 5.0, "y": 4.0 } ],
+          "area_m2": 12.0, "centroid": { "x": 7.0, "y": 2.5 }, "is_outdoor": false },
+        { "id": "g_hall", "type": "hallway", "name": "Hall",
+          "polygon": [ { "x": 5.0, "y": 4.0 }, { "x": 7.0, "y": 4.0 }, { "x": 7.0, "y": 7.0 }, { "x": 5.0, "y": 7.0 } ],
+          "area_m2": 6.0, "centroid": { "x": 6.0, "y": 5.5 }, "is_outdoor": false, "open_plan_group": "g_entry" },
+        { "id": "g_stairs", "type": "stairs", "name": "Stairs",
+          "polygon": [ { "x": 7.0, "y": 4.0 }, { "x": 9.0, "y": 4.0 }, { "x": 9.0, "y": 7.0 }, { "x": 7.0, "y": 7.0 } ],
+          "area_m2": 6.0, "centroid": { "x": 8.0, "y": 5.5 }, "is_outdoor": false, "open_plan_group": "g_entry",
+          "up_deg": 270.0, "stair_shape": "straight" }
+      ],
+      "floor_polygon": [ { "x": 1.0, "y": 1.0 }, { "x": 9.0, "y": 1.0 }, { "x": 9.0, "y": 7.0 }, { "x": 1.0, "y": 7.0 } ],
+      "fixtures": [
+        { "id": "g_sofa", "type": "sofa", "x": 3.0, "y": 5.8, "width_m": 2.2, "depth_m": 0.9,
+          "rotation_deg": 0.0, "room_id": "g_living" }
+      ]
+    },
+    {
+      "id": "level_1",
+      "name": "First Floor",
+      "elevation_m": 2.95,
+      "ceiling_height_m": 2.5,
+      "walls": [
+        { "id": "f_north", "type": "exterior", "thickness_m": 0.3, "height_m": 2.5,
+          "polyline": [ { "x": 1.0, "y": 1.0 }, { "x": 9.0, "y": 1.0 } ] },
+        { "id": "f_east", "type": "exterior", "thickness_m": 0.3, "height_m": 2.5,
+          "polyline": [ { "x": 9.0, "y": 1.0 }, { "x": 9.0, "y": 7.0 } ] },
+        { "id": "f_south_west", "type": "exterior", "thickness_m": 0.3, "height_m": 2.5,
+          "polyline": [ { "x": 9.0, "y": 7.0 }, { "x": 1.0, "y": 7.0 }, { "x": 1.0, "y": 1.0 } ] },
+        { "id": "f_spine", "type": "interior", "thickness_m": 0.15,
+          "polyline": [ { "x": 5.0, "y": 1.0 }, { "x": 5.0, "y": 7.0 } ] },
+        { "id": "f_bath", "type": "partition", "thickness_m": 0.1,
+          "polyline": [ { "x": 5.0, "y": 4.0 }, { "x": 9.0, "y": 4.0 } ] }
+      ],
+      "openings": [
+        { "id": "f_bed_window", "type": "window", "wall_id": "f_north", "position_m": 2.0,
+          "width_m": 1.2, "height_m": 1.2, "sill_height_m": 0.9 },
+        { "id": "f_bed_door", "type": "door", "wall_id": "f_spine", "position_m": 4.5,
+          "width_m": 0.8, "height_m": 2.1, "sill_height_m": 0.0 },
+        { "id": "f_bath_door", "type": "door", "wall_id": "f_bath", "position_m": 1.0,
+          "width_m": 0.7, "height_m": 2.1, "sill_height_m": 0.0 }
+      ],
+      "rooms": [
+        { "id": "f_bedroom", "type": "master_bedroom", "name": "Bedroom",
+          "polygon": [ { "x": 1.0, "y": 1.0 }, { "x": 5.0, "y": 1.0 }, { "x": 5.0, "y": 7.0 }, { "x": 1.0, "y": 7.0 } ],
+          "area_m2": 24.0, "centroid": { "x": 3.0, "y": 4.0 }, "is_outdoor": false },
+        { "id": "f_bathroom", "type": "bathroom", "name": "Bathroom",
+          "polygon": [ { "x": 5.0, "y": 1.0 }, { "x": 9.0, "y": 1.0 }, { "x": 9.0, "y": 4.0 }, { "x": 5.0, "y": 4.0 } ],
+          "area_m2": 12.0, "centroid": { "x": 7.0, "y": 2.5 }, "is_outdoor": false },
+        { "id": "f_landing", "type": "hallway", "name": "Landing",
+          "polygon": [ { "x": 5.0, "y": 4.0 }, { "x": 7.0, "y": 4.0 }, { "x": 7.0, "y": 7.0 }, { "x": 5.0, "y": 7.0 } ],
+          "area_m2": 6.0, "centroid": { "x": 6.0, "y": 5.5 }, "is_outdoor": false },
+        { "id": "f_stairs", "type": "stairs", "name": "Stairs",
+          "polygon": [ { "x": 7.0, "y": 4.0 }, { "x": 9.0, "y": 4.0 }, { "x": 9.0, "y": 7.0 }, { "x": 7.0, "y": 7.0 } ],
+          "area_m2": 6.0, "centroid": { "x": 8.0, "y": 5.5 }, "is_outdoor": false }
+      ],
+      "floor_polygon": [ { "x": 1.0, "y": 1.0 }, { "x": 9.0, "y": 1.0 }, { "x": 9.0, "y": 7.0 }, { "x": 1.0, "y": 7.0 } ],
+      "railings": [
+        { "id": "f_stair_guard", "height_m": 1.0, "style": "balusters",
+          "polyline": [ { "x": 7.0, "y": 4.0 }, { "x": 7.0, "y": 7.0 } ] }
+      ]
+    }
+  ],
+  "bounding_box": [1.0, 1.0, 9.0, 7.0],
+  "total_area_m2": 96.0,
+  "north_deg": 270.0,
+  "north_source": "user"
+}

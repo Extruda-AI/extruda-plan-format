@@ -1,0 +1,47 @@
+{
+  "format": "extruda.plan",
+  "version": "1.99.0",
+  "meta": {
+    "generator": "hand-written example",
+    "units": "meters",
+    "coordinate_system": "image: origin top-left, +x right, +y down, meters",
+    "notes": "Shows the forward-compatibility rules: a newer MINOR version, fields this reader has never heard of, namespaced ext data, and room and opening types outside the core vocabulary. A conforming reader accepts all of it and writes every one of them back unchanged."
+  },
+  "ext": { "acme.project": { "job_number": "A-2207", "phase": "concept" } },
+  "a_field_from_a_newer_minor": { "anything": [1, 2, 3] },
+  "levels": [
+    {
+      "id": "level_0",
+      "name": "Shop",
+      "elevation_m": 0.0,
+      "ceiling_height_m": 3.2,
+      "walls": [
+        { "id": "w1", "type": "exterior", "thickness_m": 0.3,
+          "polyline": [ { "x": 0.0, "y": 0.0 }, { "x": 10.0, "y": 0.0 }, { "x": 10.0, "y": 8.0 },
+                        { "x": 0.0, "y": 8.0 }, { "x": 0.0, "y": 0.0 } ],
+          "ext": { "acme.energy": { "u_value_w_m2k": 0.28 } } },
+        { "id": "w2", "type": "glass_partition", "thickness_m": 0.05, "height_m": 3.2,
+          "polyline": [ { "x": 6.0, "y": 0.0 }, { "x": 6.0, "y": 8.0 } ] }
+      ],
+      "openings": [
+        { "id": "o1", "type": "revolving_door", "wall_id": "w1", "position_m": 23.0,
+          "width_m": 2.0, "height_m": 2.4, "sill_height_m": 0.0 },
+        { "id": "o2", "type": "shopfront_window", "wall_id": "w1", "position_m": 31.0,
+          "width_m": 3.0, "height_m": 2.6, "sill_height_m": 0.2 }
+      ],
+      "rooms": [
+        { "id": "r1", "type": "showroom", "name": "Showroom",
+          "polygon": [ { "x": 0.0, "y": 0.0 }, { "x": 6.0, "y": 0.0 }, { "x": 6.0, "y": 8.0 }, { "x": 0.0, "y": 8.0 } ],
+          "area_m2": 48.0, "centroid": { "x": 3.0, "y": 4.0 }, "is_outdoor": false,
+          "ext": { "acme.retail": { "fixture_plan": "FP-3" } } },
+        { "id": "r2", "type": "storage", "name": "Stock room",
+          "polygon": [ { "x": 6.0, "y": 0.0 }, { "x": 10.0, "y": 0.0 }, { "x": 10.0, "y": 8.0 }, { "x": 6.0, "y": 8.0 } ],
+          "area_m2": 32.0, "centroid": { "x": 8.0, "y": 4.0 }, "is_outdoor": false,
+          "a_room_field_from_a_newer_minor": true }
+      ],
+      "floor_polygon": [ { "x": 0.0, "y": 0.0 }, { "x": 10.0, "y": 0.0 }, { "x": 10.0, "y": 8.0 }, { "x": 0.0, "y": 8.0 } ]
+    }
+  ],
+  "bounding_box": [0.0, 0.0, 10.0, 8.0],
+  "total_area_m2": 80.0
+}

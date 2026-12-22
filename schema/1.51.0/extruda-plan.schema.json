@@ -1,0 +1,5036 @@
+{
+  "$defs": {
+    "BlockDef": {
+      "additionalProperties": true,
+      "description": "A block (1.21.0): a symbol made of detail linework, defined once and placed by\n``Level.block_refs``. Its ``linework`` is in the block's own frame: metres from its insertion\npoint, in the DOCUMENT's orientation (so +y is down in this format's image frame, and a\npositive bulge turns from +x toward +y, as everywhere here). Annotation only.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "linework": {
+          "items": {
+            "$ref": "#/$defs/Linework"
+          },
+          "title": "Linework",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "BlockDef",
+      "type": "object"
+    },
+    "BlockRef": {
+      "additionalProperties": true,
+      "description": "One instance of a block on a storey (1.21.0): the block ``block`` (``Plan.blocks[].id``)\nwith its insertion point at ``at``, turned ``rotation_deg`` (degrees from +x toward +y in the\ndocument frame), scaled uniformly by ``scale``, drawn on the user layer ``layer``.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "layer": {
+          "default": "",
+          "title": "Layer",
+          "type": "string"
+        },
+        "rotation_deg": {
+          "default": 0.0,
+          "title": "Rotation Deg",
+          "type": "number"
+        },
+        "scale": {
+          "default": 1.0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "block",
+        "at"
+      ],
+      "title": "BlockRef",
+      "type": "object"
+    },
+    "Brief": {
+      "additionalProperties": true,
+      "description": "What the person wants built, in their own words (1.9.0): \"3 bedrooms, 2 bathrooms, an open\nkitchen-living\". Free text, at most 2000 characters (``types.BRIEF_MAX``). A generator reads a\nprogram from it; the drawing itself is never derived from the words alone.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Brief",
+      "type": "object"
+    },
+    "CameraScene": {
+      "additionalProperties": true,
+      "description": "What was open, shut, lit and dark when a camera was saved (1.30.0). Ids, never places: a door\nis its opening's `id`, a cabinet front `<fixture id>/<front key>` with the full key (`fx_3/base-drw1`), a lamp\nits light's `id`. Every door and front is listed open or shut; a lamp in neither lamp list is\nleft as the document has it. An id the document no longer holds is ignored. View state only:\nit never changes a door's hinge or a light's `enabled`.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "open": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Open",
+          "type": "array"
+        },
+        "shut": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Shut",
+          "type": "array"
+        },
+        "lamps_on": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Lamps On",
+          "type": "array"
+        },
+        "lamps_off": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Lamps Off",
+          "type": "array"
+        }
+      },
+      "title": "CameraScene",
+      "type": "object"
+    },
+    "CameraStop": {
+      "additionalProperties": true,
+      "description": "One stop on the camera path (1.26.0): a saved camera by id, the glide into it, the hold.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "camera_id": {
+          "title": "Camera Id",
+          "type": "string"
+        },
+        "move_s": {
+          "default": 3.0,
+          "title": "Move S",
+          "type": "number"
+        },
+        "hold_s": {
+          "default": 0.0,
+          "title": "Hold S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "camera_id"
+      ],
+      "title": "CameraStop",
+      "type": "object"
+    },
+    "Column": {
+      "additionalProperties": true,
+      "description": "A structural column / pillar.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "center": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "width_m": {
+          "exclusiveMinimum": 0,
+          "title": "Width M",
+          "type": "number"
+        },
+        "depth_m": {
+          "exclusiveMinimum": 0,
+          "title": "Depth M",
+          "type": "number"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "center",
+        "width_m",
+        "depth_m"
+      ],
+      "title": "Column",
+      "type": "object"
+    },
+    "ConstructionLine": {
+      "additionalProperties": true,
+      "description": "A construction line or grid line placed on the sheet (1.2.0).",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "end": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "infinite": {
+          "default": true,
+          "title": "Infinite",
+          "type": "boolean"
+        },
+        "grid_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grid Label"
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layer"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end"
+      ],
+      "title": "ConstructionLine",
+      "type": "object"
+    },
+    "Curve": {
+      "additionalProperties": true,
+      "description": "A curved wall (1.2.0): the true arc that the straight walls ``wall_ids`` approximate, in\norder. ``start_deg``/``end_deg`` are the angles of its first and last points about ``center``,\nfrom +x toward +y in the document frame; ``ccw`` says it turns from +x toward +y between them.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "wall_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Wall Ids",
+          "type": "array"
+        },
+        "center": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "radius": {
+          "title": "Radius",
+          "type": "number"
+        },
+        "start_deg": {
+          "title": "Start Deg",
+          "type": "number"
+        },
+        "end_deg": {
+          "title": "End Deg",
+          "type": "number"
+        },
+        "ccw": {
+          "default": true,
+          "title": "Ccw",
+          "type": "boolean"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "wall_ids",
+        "center",
+        "radius",
+        "start_deg",
+        "end_deg"
+      ],
+      "title": "Curve",
+      "type": "object"
+    },
+    "Daylight": {
+      "additionalProperties": true,
+      "description": "The light from outside a person chose to show the home in (1.43.0): a SOLAR hour (12 = the\nsun at its highest; where the sun then stands follows from ``north_deg`` and ``latitude_deg``),\nand whether a street light shines in after dark. Either may be absent.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "hour": {
+          "anyOf": [
+            {
+              "maximum": 24,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hour"
+        },
+        "street_light": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Street Light"
+        }
+      },
+      "title": "Daylight",
+      "type": "object"
+    },
+    "Dimension": {
+      "additionalProperties": true,
+      "description": "A dimension: either PRINTED on the drawing and read off it \u2014 the measured ground truth\nbehind scale \u2014 or PLACED on the sheet by a person (1.2.0).\n\nThe two are told apart by ``kind``: a placed dimension always states one, a printed one never\ndoes. A reader imports placed dimensions into the drawing and keeps printed ones as evidence\nonly (an importer can re-derive or verify scale from them; nobody drew them on the sheet).",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "value_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value M"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Vec2"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Span"
+        },
+        "source": {
+          "default": "ocr",
+          "title": "Source",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "offset_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offset M"
+        },
+        "vertex": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vec2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layer"
+        },
+        "start_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "end_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DimensionRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "measure": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measure"
+        },
+        "chain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chain"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Dimension",
+      "type": "object"
+    },
+    "DimensionRef": {
+      "additionalProperties": true,
+      "description": "What one end of a placed dimension is attached to (1.16.0), on the same storey.\n\n``kind`` \"wall\": ``which`` \"start\" / \"end\" pins the end to that end of the wall; without it\nthe end sits ``along_m`` metres from the wall's start along its centreline. \"opening\":\n``which`` is the jamb nearer the host wall's start / end. \"curve\": a curved wall, for a\nradial or diameter dimension. ``face`` (\"a\" left of the wall's start->end, \"b\" right, the\nconvention a wall's faces use) is the wall face the point sits on when the dimension measures\nto faces. ``detached``: the target is no longer in the plan; the dimension is kept where it\nstood and a reader SHOULD show that it is detached rather than hide it.\n\nA reader that does not re-aim dimensions can ignore this record entirely: the dimension's\n``span`` is always the true position of its ends at the time the file was written.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "which": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Which"
+        },
+        "along_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Along M"
+        },
+        "face": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Face"
+        },
+        "detached": {
+          "default": false,
+          "title": "Detached",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "DimensionRef",
+      "type": "object"
+    },
+    "Fixture": {
+      "additionalProperties": true,
+      "description": "A drawing annotation (toilet, sink, island, bed, sofa\u2026). Documents intent; does\nNOT alter wall/room geometry or the 3D extrusion.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "width_m": {
+          "exclusiveMinimum": 0,
+          "title": "Width M",
+          "type": "number"
+        },
+        "depth_m": {
+          "exclusiveMinimum": 0,
+          "title": "Depth M",
+          "type": "number"
+        },
+        "rotation_deg": {
+          "default": 0.0,
+          "title": "Rotation Deg",
+          "type": "number"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "room_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Room Id"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        },
+        "height_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height M"
+        },
+        "z_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Z M"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Variant"
+        },
+        "door_style": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Door Style"
+        },
+        "part_materials": {
+          "items": {
+            "$ref": "#/$defs/FixturePart"
+          },
+          "title": "Part Materials",
+          "type": "array"
+        },
+        "fixture_color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fixture Color"
+        },
+        "fixture_finish": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fixture Finish"
+        },
+        "handle_finish": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handle Finish"
+        },
+        "catalog_variant_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Catalog Variant Id"
+        },
+        "asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asset Id"
+        },
+        "scan_confidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scan Confidence"
+        },
+        "type_certainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type Certainty"
+        },
+        "scan_attributes": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scan Attributes"
+        },
+        "freestyle": {
+          "default": false,
+          "title": "Freestyle",
+          "type": "boolean"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "host_wall_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host Wall Id"
+        },
+        "host_side": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host Side"
+        },
+        "host_at_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host At M"
+        },
+        "artwork": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artwork"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "x",
+        "y",
+        "width_m",
+        "depth_m"
+      ],
+      "title": "Fixture",
+      "type": "object"
+    },
+    "FixturePart": {
+      "additionalProperties": true,
+      "description": "How one part of a piece's 3D model renders (1.28.0). `part` is the name of one of the\nmodel's own materials, as its author named it in the file. Each setting absent = the model's\nown. Ranges as MaterialParams: roughness and metalness 0\u20131. A reader whose model has no\nmaterial of that name draws the piece unchanged.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "part": {
+          "title": "Part",
+          "type": "string"
+        },
+        "tint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tint"
+        },
+        "roughness": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Roughness"
+        },
+        "metalness": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metalness"
+        }
+      },
+      "required": [
+        "part"
+      ],
+      "title": "FixturePart",
+      "type": "object"
+    },
+    "Level": {
+      "additionalProperties": true,
+      "description": "One storey. A plan has one or more.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "Ground Floor",
+          "title": "Name",
+          "type": "string"
+        },
+        "elevation_m": {
+          "default": 0.0,
+          "title": "Elevation M",
+          "type": "number"
+        },
+        "ceiling_height_m": {
+          "default": 2.7,
+          "title": "Ceiling Height M",
+          "type": "number"
+        },
+        "walls": {
+          "items": {
+            "$ref": "#/$defs/Wall"
+          },
+          "title": "Walls",
+          "type": "array"
+        },
+        "openings": {
+          "items": {
+            "$ref": "#/$defs/Opening"
+          },
+          "title": "Openings",
+          "type": "array"
+        },
+        "rooms": {
+          "items": {
+            "$ref": "#/$defs/Room"
+          },
+          "title": "Rooms",
+          "type": "array"
+        },
+        "fixtures": {
+          "items": {
+            "$ref": "#/$defs/Fixture"
+          },
+          "title": "Fixtures",
+          "type": "array"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/Column"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "dimensions": {
+          "items": {
+            "$ref": "#/$defs/Dimension"
+          },
+          "title": "Dimensions",
+          "type": "array"
+        },
+        "floor_polygon": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Vec2"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Floor Polygon"
+        },
+        "railings": {
+          "items": {
+            "$ref": "#/$defs/Railing"
+          },
+          "title": "Railings",
+          "type": "array"
+        },
+        "lights": {
+          "items": {
+            "$ref": "#/$defs/Light"
+          },
+          "title": "Lights",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "$ref": "#/$defs/Note"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "construction_lines": {
+          "items": {
+            "$ref": "#/$defs/ConstructionLine"
+          },
+          "title": "Construction Lines",
+          "type": "array"
+        },
+        "curves": {
+          "items": {
+            "$ref": "#/$defs/Curve"
+          },
+          "title": "Curves",
+          "type": "array"
+        },
+        "loose_openings": {
+          "items": {
+            "$ref": "#/$defs/LooseOpening"
+          },
+          "title": "Loose Openings",
+          "type": "array"
+        },
+        "sheet_transform": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SheetTransform"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scan_frames": {
+          "items": {
+            "$ref": "#/$defs/ScanFrame"
+          },
+          "title": "Scan Frames",
+          "type": "array"
+        },
+        "adopted_dims": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Adopted Dims",
+          "type": "array"
+        },
+        "linework": {
+          "items": {
+            "$ref": "#/$defs/Linework"
+          },
+          "title": "Linework",
+          "type": "array"
+        },
+        "underlays": {
+          "items": {
+            "$ref": "#/$defs/Underlay"
+          },
+          "title": "Underlays",
+          "type": "array"
+        },
+        "block_refs": {
+          "items": {
+            "$ref": "#/$defs/BlockRef"
+          },
+          "title": "Block Refs",
+          "type": "array"
+        },
+        "view_marks": {
+          "items": {
+            "$ref": "#/$defs/ViewMark"
+          },
+          "title": "View Marks",
+          "type": "array"
+        },
+        "solids": {
+          "items": {
+            "$ref": "#/$defs/Solid"
+          },
+          "title": "Solids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Level",
+      "type": "object"
+    },
+    "Light": {
+      "additionalProperties": true,
+      "description": "A light fitting (1.2.0).",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "mount": {
+          "default": "ceiling",
+          "title": "Mount",
+          "type": "string"
+        },
+        "style": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Style"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        },
+        "drop_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Drop M"
+        },
+        "room_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Room Id"
+        },
+        "intensity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intensity"
+        },
+        "light_color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Light Color"
+        },
+        "beam_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beam Deg"
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enabled"
+        },
+        "diameter_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Diameter M"
+        },
+        "kelvin": {
+          "anyOf": [
+            {
+              "maximum": 6500,
+              "minimum": 1800,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kelvin"
+        },
+        "mount_height_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mount Height M"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "type"
+      ],
+      "title": "Light",
+      "type": "object"
+    },
+    "Linework": {
+      "additionalProperties": true,
+      "description": "One piece of DETAIL LINEWORK (1.17.0): free drawing on the sheet, on a user layer.\n\nANNOTATION ONLY. It is what a person drew, never what the building is: a reader must not\nderive rooms, walls, openings, quantities or a 3D model from it. (Extruda itself reads it\nnowhere but the sheet and the DXF.)\n\n``kind``: \"polyline\" (``points`` joined in order, closed when ``closed``), \"circle\"\n(``points[0]`` is the centre, ``radius_m`` the radius), \"region\" (a closed outline filled with\n``fill``: \"solid\" or a hatch) or \"cloud\" (a revision cloud round the closed polygon ``points``,\ndrawn as arcs about ``arc_m`` long bulging outward; the arcs are derived, not stored).\n\n``bulges[i]`` curves the segment from ``points[i]`` to ``points[i+1]`` (the closing segment\nincluded): DXF's bulge, the tangent of a quarter of the arc's sweep. Absent or 0 is straight.\nPositive turns from +x toward +y IN THE DOCUMENT FRAME, as every angle here does, so in this\nformat's image frame (+y down) a positive bulge is clockwise on the page, and the sign is the\nnegation of the internal model's.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "layer": {
+          "default": "",
+          "title": "Layer",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "minItems": 1,
+          "title": "Points",
+          "type": "array"
+        },
+        "bulges": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Bulges",
+          "type": "array"
+        },
+        "closed": {
+          "default": false,
+          "title": "Closed",
+          "type": "boolean"
+        },
+        "radius_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radius M"
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fill"
+        },
+        "arc_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arc M"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "points"
+      ],
+      "title": "Linework",
+      "type": "object"
+    },
+    "LooseOpening": {
+      "additionalProperties": true,
+      "description": "A door or window a person placed off every wall and approved (1.2.0). It is in no wall, so\nnothing cuts a hole for it. ``at`` is the middle of its width; ``angle_deg`` the direction its\nwidth runs, from +x toward +y in the document frame. ``hinge`` and ``swing`` as on Opening.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "angle_deg": {
+          "title": "Angle Deg",
+          "type": "number"
+        },
+        "width_m": {
+          "title": "Width M",
+          "type": "number"
+        },
+        "height_m": {
+          "title": "Height M",
+          "type": "number"
+        },
+        "sill_height_m": {
+          "title": "Sill Height M",
+          "type": "number"
+        },
+        "hinge": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hinge"
+        },
+        "swing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Swing"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "at",
+        "angle_deg",
+        "width_m",
+        "height_m",
+        "sill_height_m"
+      ],
+      "title": "LooseOpening",
+      "type": "object"
+    },
+    "MaterialParams": {
+      "additionalProperties": true,
+      "description": "How one surface's material renders beyond what its finish names (1.2.0) \u2014 the 3D studio's\nPro sliders. Every field absent = the finish's own look. Ranges: roughness and metalness 0\u20131,\ntiling 0.1\u201310, normal_strength 0\u20133; a reader drops a value outside its range rather than clamp\nit.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "roughness": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Roughness"
+        },
+        "metalness": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metalness"
+        },
+        "tiling": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tiling"
+        },
+        "normal_strength": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normal Strength"
+        },
+        "tint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tint"
+        },
+        "texture": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Texture"
+        }
+      },
+      "title": "MaterialParams",
+      "type": "object"
+    },
+    "Meta": {
+      "additionalProperties": true,
+      "description": "Document-level metadata: who wrote it and the frame it's expressed in.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "generator": {
+          "default": "extruda",
+          "title": "Generator",
+          "type": "string"
+        },
+        "generator_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generator Version"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "units": {
+          "default": "meters",
+          "title": "Units",
+          "type": "string"
+        },
+        "coordinate_system": {
+          "default": "image: origin top-left, +x right, +y down, meters",
+          "title": "Coordinate System",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "title": "Meta",
+      "type": "object"
+    },
+    "Note": {
+      "additionalProperties": true,
+      "description": "A text note placed on the sheet (1.2.0).",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "anchor": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "height_m": {
+          "default": 0.2,
+          "title": "Height M",
+          "type": "number"
+        },
+        "rotation_deg": {
+          "default": 0.0,
+          "title": "Rotation Deg",
+          "type": "number"
+        },
+        "leader": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vec2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layer"
+        },
+        "height_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height Mm"
+        },
+        "by_style": {
+          "default": false,
+          "title": "By Style",
+          "type": "boolean"
+        },
+        "leader_path": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "title": "Leader Path",
+          "type": "array"
+        },
+        "tag": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NoteTag"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "anchor",
+        "text"
+      ],
+      "title": "Note",
+      "type": "object"
+    },
+    "NoteTag": {
+      "additionalProperties": true,
+      "description": "Makes a note a TAG (1.16.0): its ``text`` is a template whose braces read fields off one\nroom or opening of the same storey when the note is drawn \u2014 ``{name}``, ``{area}``,\n``{type}`` for ``kind`` \"room\"; ``{mark}``, ``{width}``, ``{height}``, ``{type}`` for\n\"opening\". The values are never stored in the note. ``detached``: the target is no longer in\nthe plan; a reader SHOULD print \"?\" for each field and show that the tag is detached.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "detached": {
+          "default": false,
+          "title": "Detached",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "NoteTag",
+      "type": "object"
+    },
+    "Opening": {
+      "additionalProperties": true,
+      "description": "A door or window, hosted by a wall and located along it.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "default": "door",
+          "title": "Type",
+          "type": "string"
+        },
+        "wall_id": {
+          "title": "Wall Id",
+          "type": "string"
+        },
+        "position_m": {
+          "minimum": 0,
+          "title": "Position M",
+          "type": "number"
+        },
+        "width_m": {
+          "exclusiveMinimum": 0,
+          "title": "Width M",
+          "type": "number"
+        },
+        "height_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height M"
+        },
+        "sill_height_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sill Height M"
+        },
+        "swing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Swing"
+        },
+        "shape": {
+          "default": "rectangular",
+          "title": "Shape",
+          "type": "string"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "hinge": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hinge"
+        },
+        "gap_encoded": {
+          "default": false,
+          "title": "Gap Encoded",
+          "type": "boolean"
+        },
+        "frame_style": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Style"
+        },
+        "frame_color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Color"
+        },
+        "panel_color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Panel Color"
+        },
+        "scan_confidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scan Confidence"
+        },
+        "type_certainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type Certainty"
+        },
+        "freestyle": {
+          "default": false,
+          "title": "Freestyle",
+          "type": "boolean"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "wall_id",
+        "position_m",
+        "width_m"
+      ],
+      "title": "Opening",
+      "type": "object"
+    },
+    "Railing": {
+      "additionalProperties": true,
+      "description": "A railing or guard (balcony, stair) as a polyline (1.2.0).",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "polyline": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "minItems": 2,
+          "title": "Polyline",
+          "type": "array"
+        },
+        "height_m": {
+          "default": 1.05,
+          "title": "Height M",
+          "type": "number"
+        },
+        "style": {
+          "default": "glass",
+          "title": "Style",
+          "type": "string"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "room_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Room Id"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "placed_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Placed By"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "polyline"
+      ],
+      "title": "Railing",
+      "type": "object"
+    },
+    "Roof": {
+      "additionalProperties": true,
+      "description": "A roof the user DESIGNED (a plan never draws one). Added in 1.1.0.\n\nAngles are degrees counter-clockwise from +x IN THIS DOCUMENT'S FRAME (+y down), so they are\nthe negation of the internal model's (+y up).",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "kind": {
+          "default": "flat",
+          "title": "Kind",
+          "type": "string"
+        },
+        "pitch_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pitch Deg"
+        },
+        "ridge_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ridge Deg"
+        },
+        "rise_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rise Deg"
+        },
+        "overhang_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overhang M"
+        },
+        "thickness_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thickness M"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "footprint": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Vec2"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Footprint"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        }
+      },
+      "title": "Roof",
+      "type": "object"
+    },
+    "Room": {
+      "additionalProperties": true,
+      "description": "An enclosed (or open-plan) space with its boundary polygon and semantic type.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "default": "other",
+          "title": "Type",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "polygon": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "minItems": 3,
+          "title": "Polygon",
+          "type": "array"
+        },
+        "area_m2": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area M2"
+        },
+        "centroid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vec2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "is_outdoor": {
+          "default": false,
+          "title": "Is Outdoor",
+          "type": "boolean"
+        },
+        "open_plan_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Open Plan Group"
+        },
+        "up_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Up Deg"
+        },
+        "stair_shape": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stair Shape"
+        },
+        "stair_turn": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stair Turn"
+        },
+        "stair_sweep_deg": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 360,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stair Sweep Deg"
+        },
+        "stair_inner_radius_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stair Inner Radius M"
+        },
+        "stair_outer_radius_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stair Outer Radius M"
+        },
+        "stair_center": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vec2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stair_rail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stair Rail"
+        },
+        "stair_balustrade": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stair Balustrade"
+        },
+        "stair_stringer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stair Stringer"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "label_pos": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vec2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "is_manual": {
+          "default": false,
+          "title": "Is Manual",
+          "type": "boolean"
+        },
+        "floor_material": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Floor Material"
+        },
+        "floor_color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Floor Color"
+        },
+        "ceiling_style": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ceiling Style"
+        },
+        "ceiling_color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ceiling Color"
+        },
+        "ceiling_color2": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ceiling Color2"
+        },
+        "baseboard_color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseboard Color"
+        },
+        "baseboard_finish": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseboard Finish"
+        },
+        "stair_riser_finish": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stair Riser Finish"
+        },
+        "stair_stringer_finish": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stair Stringer Finish"
+        },
+        "floor_hatch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Floor Hatch"
+        },
+        "floor_params": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ceiling_params": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ceiling_height_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ceiling Height M"
+        },
+        "floor_removed": {
+          "default": false,
+          "title": "Floor Removed",
+          "type": "boolean"
+        },
+        "accessible": {
+          "default": false,
+          "title": "Accessible",
+          "type": "boolean"
+        },
+        "balcony_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Balcony Kind"
+        },
+        "printed_tag": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Printed Tag"
+        },
+        "floor_step_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Floor Step M"
+        },
+        "somewhere_else": {
+          "default": false,
+          "title": "Somewhere Else",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "polygon"
+      ],
+      "title": "Room",
+      "type": "object"
+    },
+    "Scale": {
+      "additionalProperties": true,
+      "description": "How pixels relate to meters, and how sure we are of it.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "pixels_per_meter": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pixels Per Meter"
+        },
+        "unit_system": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit System"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Method"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "resize_since_read": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resize Since Read"
+        }
+      },
+      "title": "Scale",
+      "type": "object"
+    },
+    "ScanFrame": {
+      "additionalProperties": true,
+      "description": "Where one LiDAR capture session's coordinates sit on the storey (1.5.0):\n``level = scale \u00b7 R(rotation_deg) \u00b7 raw + origin``, in the document frame, where ``raw`` is the\ncapture's ARKit floor frame MIRRORED WITH THE DOCUMENT \u2014 (x, z) here, as (x, \u2212z) is in a +y-up\ndrawing \u2014 so the record stays a rotation through the flip: ``rotation_deg`` turns the other way\nand ``origin`` is a point like any other. ``id`` is the phone's session id; a later capture with\nthe same id is placed by this record exactly. ``chunks`` are the captures placed through it,\n``absorbed_walls`` the measured wall records folded into another wall where they were one wall\n(two rooms' faces of a shared wall, a run both scans saw part of, a face recorded twice), ``gaps``\nthe doorway-width seam gaps asked about (1.6.0). ``anchor`` (first | same_frame | door | face | pinned | drawing) and ``confident`` are provenance.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "rotation_deg": {
+          "title": "Rotation Deg",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "scale": {
+          "default": 1.0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "anchor": {
+          "default": "first",
+          "title": "Anchor",
+          "type": "string"
+        },
+        "confident": {
+          "default": false,
+          "title": "Confident",
+          "type": "boolean"
+        },
+        "chunks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Chunks",
+          "type": "array"
+        },
+        "absorbed_walls": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Absorbed Walls",
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/SeamGap"
+          },
+          "title": "Gaps",
+          "type": "array"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "rotation_deg",
+        "origin"
+      ],
+      "title": "ScanFrame",
+      "type": "object"
+    },
+    "SeamGap": {
+      "additionalProperties": true,
+      "description": "A doorway-width gap placing a capture left between a measured wall's free end and the wall it\npoints at, with no door in it (1.6.0). Held by the wall END (``wall_id``'s ``end``: \"start\" or\n\"end\") and the wall it faces, never by a point: where it is and how wide are read from the walls.\n``answer`` is \"wall\" | \"opening\" | \"door\" | \"open\", or \"\" while it is still asked; a reader that\ndoes not know an answer reads it as not answered.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "wall_id": {
+          "title": "Wall Id",
+          "type": "string"
+        },
+        "end": {
+          "default": "end",
+          "title": "End",
+          "type": "string"
+        },
+        "to_wall_id": {
+          "default": "",
+          "title": "To Wall Id",
+          "type": "string"
+        },
+        "answer": {
+          "default": "",
+          "title": "Answer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "wall_id"
+      ],
+      "title": "SeamGap",
+      "type": "object"
+    },
+    "Sheet": {
+      "additionalProperties": true,
+      "description": "One numbered sheet of the drawing set (1.22.0). ``paper`` (a key such as \"A3\", \"A1\",\n\"letter\") and ``orientation`` (\"portrait\" | \"landscape\") absent fall back to ``Plan.sheet``'s,\nthen to A3 landscape.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Number"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "paper": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paper"
+        },
+        "orientation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orientation"
+        },
+        "viewports": {
+          "items": {
+            "$ref": "#/$defs/Viewport"
+          },
+          "title": "Viewports",
+          "type": "array"
+        },
+        "tables": {
+          "items": {
+            "$ref": "#/$defs/SheetTable"
+          },
+          "title": "Tables",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Sheet",
+      "type": "object"
+    },
+    "SheetSettings": {
+      "additionalProperties": true,
+      "description": "The technical sheet's set-up (1.2.0): line weights by element, drawing scale (the N of\n1:N), paper and orientation, and the title block.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "lineweights": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Lineweights",
+          "type": "object"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "paper": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paper"
+        },
+        "orientation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Orientation"
+        },
+        "title_project": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title Project"
+        },
+        "title_drawn_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title Drawn By"
+        },
+        "title_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title Date"
+        },
+        "title_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title Number"
+        },
+        "title_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title Revision"
+        },
+        "dim_text_mm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dim Text Mm"
+        },
+        "dim_terminator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dim Terminator"
+        },
+        "dim_units": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dim Units"
+        },
+        "dim_precision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dim Precision"
+        },
+        "dim_ext_gap_mm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dim Ext Gap Mm"
+        },
+        "dim_ext_beyond_mm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dim Ext Beyond Mm"
+        },
+        "text_mm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text Mm"
+        },
+        "text_font": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text Font"
+        }
+      },
+      "title": "SheetSettings",
+      "type": "object"
+    },
+    "SheetTable": {
+      "additionalProperties": true,
+      "description": "A schedule, the revision table or the sheet index, PLACED on a sheet (1.22.0): where its\ntop-left corner is on the paper (millimetres) and, for a schedule, which storey it lists\n(absent = the whole building). The rows are NOT in the file: a schedule is read from the\ndoors, windows and room finishes in ``levels`` whenever it is drawn, so it cannot disagree\nwith them. ``width_mm`` absent = the table's natural width.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "x_mm": {
+          "default": 0.0,
+          "title": "X Mm",
+          "type": "number"
+        },
+        "y_mm": {
+          "default": 0.0,
+          "title": "Y Mm",
+          "type": "number"
+        },
+        "width_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width Mm"
+        },
+        "storey": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Storey"
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "title": "SheetTable",
+      "type": "object"
+    },
+    "SheetTransform": {
+      "additionalProperties": true,
+      "description": "Where a storey's coordinates, as read off its drawing sheet, were moved to stack the building\n(1.2.0): ``building = scale \u00b7 sheet + (tx, ty)``, both in the document frame. Absent = nothing\nrecorded (not \"nothing moved\"). ``anchor`` is provenance only.\n\n``sheet`` is the storey AS READ, and the record composes everything that has moved the storey\nsince: so after a resize of the whole plan (a scale correction, a printed-size calibration)\n``scale`` carries that resize as well, and following the record does not land on the page.\nTo place a storey on its page use ``plan_format.page_conforms``, or the rule in the spec under\n\"Placing a storey on its page\"; never invert this record by hand. From 1.33.0 the resize is\nalso written on its own, ``scale.resize_since_read``.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "scale": {
+          "title": "Scale",
+          "type": "number"
+        },
+        "tx": {
+          "title": "Tx",
+          "type": "number"
+        },
+        "ty": {
+          "title": "Ty",
+          "type": "number"
+        },
+        "anchor": {
+          "default": "identity",
+          "title": "Anchor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scale",
+        "tx",
+        "ty"
+      ],
+      "title": "SheetTransform",
+      "type": "object"
+    },
+    "Site": {
+      "additionalProperties": true,
+      "description": "The LOT the building stands on, as the person drew it (1.9.0). A floor plan never draws its\nlot, so every field is the person's statement.\n\n``boundary`` is the lot line: its corners in order, NOT closed, in the document's frame and\nmetres like every other point. Edge *i* runs from corner *i* to corner *(i + 1) mod n*;\n``street_edges`` names, by that index, the edges a street runs along. Setbacks are metres in\nfrom an edge: ``front`` applies to the street edges, ``rear`` to the edge farthest from them,\n``side`` to the rest. ``wind_from_deg`` is the direction the prevailing wind comes FROM, degrees\nfrom +x toward +y in this document's frame (so the negation of the internal model's, as every\ndirection here is).\n\nTHE LOT'S LEVELS (1.11.0). ``spot_heights`` are levels taken at places, metres above the lot's\ndatum (whatever datum the person uses \u2014 a survey's, or the kerb as 0.00 \u2014 one for the whole\nlot). ``fall_pct`` with ``fall_toward_deg`` is a stated fall: how steep in percent (rise over\nrun \u00d7 100; 0 is a flat lot) and the direction the ground goes DOWN, degrees in this document's\nframe like the wind. Three spot heights not in a line win over a stated fall. All absent is\n\"not said\", never flat. Once a building is set on the lot: ``ffl_m`` is the ground storey's\nfinished floor level on the same datum, and ``floor_kind`` how that floor is built\n(FLOOR_KINDS).",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "boundary": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "title": "Boundary",
+          "type": "array"
+        },
+        "setback_front_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Setback Front M"
+        },
+        "setback_side_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Setback Side M"
+        },
+        "setback_rear_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Setback Rear M"
+        },
+        "street_edges": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Street Edges",
+          "type": "array"
+        },
+        "sun_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sun From"
+        },
+        "wind_from_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wind From Deg"
+        },
+        "spot_heights": {
+          "items": {
+            "$ref": "#/$defs/SpotHeight"
+          },
+          "title": "Spot Heights",
+          "type": "array"
+        },
+        "fall_pct": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fall Pct"
+        },
+        "fall_toward_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fall Toward Deg"
+        },
+        "ffl_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ffl M"
+        },
+        "floor_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Floor Kind"
+        }
+      },
+      "required": [
+        "boundary"
+      ],
+      "title": "Site",
+      "type": "object"
+    },
+    "Solid": {
+      "additionalProperties": true,
+      "description": "A plain modelled shape (1.29.0): a plinth, a beam, a platform, a block of joinery.\n\nPlaced as a `Fixture` is: `x`, `y` the middle of its footprint in the document frame,\n`rotation_deg` counter-clockwise about the vertical as that frame draws it, `width_m` along\nits own x and `depth_m` along its own y before the turn. `z_m` is its underside above the\nstorey's floor. It bounds no room and enters no area.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "default": "box",
+          "title": "Kind",
+          "type": "string"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "width_m": {
+          "exclusiveMinimum": 0,
+          "title": "Width M",
+          "type": "number"
+        },
+        "depth_m": {
+          "exclusiveMinimum": 0,
+          "title": "Depth M",
+          "type": "number"
+        },
+        "height_m": {
+          "exclusiveMinimum": 0,
+          "title": "Height M",
+          "type": "number"
+        },
+        "z_m": {
+          "default": 0.0,
+          "title": "Z M",
+          "type": "number"
+        },
+        "rotation_deg": {
+          "default": 0.0,
+          "title": "Rotation Deg",
+          "type": "number"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "profile": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "title": "Profile",
+          "type": "array"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "finish": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finish"
+        },
+        "material_params": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y",
+        "width_m",
+        "depth_m",
+        "height_m"
+      ],
+      "title": "Solid",
+      "type": "object"
+    },
+    "SourceImage": {
+      "additionalProperties": true,
+      "description": "Identity of the raster the plan was derived from, so the document is traceable.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Filename"
+        },
+        "image_width_px": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Width Px"
+        },
+        "image_height_px": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Height Px"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        }
+      },
+      "title": "SourceImage",
+      "type": "object"
+    },
+    "SpotHeight": {
+      "additionalProperties": true,
+      "description": "One level taken on the lot (1.11.0): the ground's height ``level_m`` (metres above the lot's\ndatum) at the place ``at``.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "at": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "level_m": {
+          "title": "Level M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "at",
+        "level_m"
+      ],
+      "title": "SpotHeight",
+      "type": "object"
+    },
+    "StudioCamera": {
+      "additionalProperties": true,
+      "description": "A camera the Pro studio saved (1.25.0): where it stands, where it looks, and its lens.\n\nPlaces are in this document's frame like every other point; the heights are metres up, the\ndatum the levels' elevations count from. A view of the home, never part of it.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "Camera",
+          "title": "Name",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "target": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "eye_z_m": {
+          "title": "Eye Z M",
+          "type": "number"
+        },
+        "target_z_m": {
+          "title": "Target Z M",
+          "type": "number"
+        },
+        "fov_deg": {
+          "default": 42.0,
+          "title": "Fov Deg",
+          "type": "number"
+        },
+        "aspect": {
+          "default": "canvas",
+          "title": "Aspect",
+          "type": "string"
+        },
+        "scene": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CameraScene"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "position",
+        "target",
+        "eye_z_m",
+        "target_z_m"
+      ],
+      "title": "StudioCamera",
+      "type": "object"
+    },
+    "TitleBlock": {
+      "additionalProperties": true,
+      "description": "The issuing practice's part of the title block, printed on every sheet (1.22.0): its name,\nup to six lines of address, contact and registration, the client, and who checked the\ndrawing. ``template`` names the workspace template the values were copied from and is\nprovenance only. The drawing's own entries (project, drawn by, date, number, revision) are\n``Plan.sheet``'s ``title_*``.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "template": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Template"
+        },
+        "layout": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layout"
+        },
+        "firm": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Firm"
+        },
+        "firm_lines": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Firm Lines",
+          "type": "array"
+        },
+        "client": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Client"
+        },
+        "checked_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checked By"
+        }
+      },
+      "title": "TitleBlock",
+      "type": "object"
+    },
+    "TourLook": {
+      "additionalProperties": true,
+      "description": "How the person wants the tour to look (1.7.0): a look from Extruda's style library, named at\nits version (``japandi@1`` \u2014 the id, not the name, so a later version of the look never repaints\na plan made under this one), and their own words about it. The words describe APPEARANCE\n(materials, colour, decor, mood); a renderer takes the geometry from the plan, never from them.\nEither may be absent.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "style_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Style Id"
+        },
+        "wishes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wishes"
+        }
+      },
+      "title": "TourLook",
+      "type": "object"
+    },
+    "TourViewpoint": {
+      "additionalProperties": true,
+      "description": "A place a person chose to stand in the 3D tour (1.41.0).\n\n`level` is the name of the storey it is on; `position` is in this document's frame like every\nother point. The room is not stored: it is whichever room holds the point when a tour is made.\n`default`: its room's own panorama is shot from here (at most one a room). `replaces`: the\nplace of the tour's own viewpoint this one stands in for (a moved door viewpoint). `off`: no\nviewpoint is wanted near `position`; it is not a place to stand. A view of the home, never\npart of it.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "level": {
+          "title": "Level",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "default": {
+          "type": "boolean",
+          "default": false,
+          "title": "Default"
+        },
+        "replaces": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vec2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "off": {
+          "default": false,
+          "title": "Off",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "level",
+        "position"
+      ],
+      "title": "TourViewpoint",
+      "type": "object"
+    },
+    "Underlay": {
+      "additionalProperties": true,
+      "description": "Where a reference underlay sits on the storey (1.19.0): somebody else's drawing, laid under\nthe plan to be traced over. ``level = scale \u00b7 R(rotation_deg) \u00b7 raw + origin``, in the document\nframe, where ``raw`` is the underlay's own frame MIRRORED WITH THE DOCUMENT, as a ScanFrame's\nis: the asset is stored y-up with its content spanning (0, 0) \u2026 (``width``, ``height``), so\n``raw`` here is (x, \u2212y) of that, the record stays a rotation through the flip, ``rotation_deg``\nturns the other way and ``origin`` is a point like any other. ``scale`` is metres per drawing\nunit (``kind`` \"vector\": linework from a DXF or DWG) or per pixel (\"raster\": a rendered PDF\npage).\n\n``asset`` NAMES the stored object the underlay draws; the bytes are not in this document, as a\nplan's source image is not. A reader without the asset still knows where the underlay was and\nmay draw its outline. It is an aid, never geometry: a reader must not build, measure or\nexport anything from it. ``fade`` is its opacity, ``locked`` refuses moving or detaching it.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "asset": {
+          "title": "Asset",
+          "type": "string"
+        },
+        "kind": {
+          "default": "vector",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "width": {
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "title": "Height",
+          "type": "number"
+        },
+        "origin": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "rotation_deg": {
+          "default": 0.0,
+          "title": "Rotation Deg",
+          "type": "number"
+        },
+        "scale": {
+          "default": 1.0,
+          "title": "Scale",
+          "type": "number"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        },
+        "fade": {
+          "default": 0.35,
+          "title": "Fade",
+          "type": "number"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "asset",
+        "width",
+        "height",
+        "origin"
+      ],
+      "title": "Underlay",
+      "type": "object"
+    },
+    "UserLayer": {
+      "additionalProperties": true,
+      "description": "A layer a person named, for annotation and detail linework (1.15.0). The building's own\nelements (walls, openings, rooms, fixtures) are never on one: they keep the fixed classes a\nreader already tells apart by what each object is.\n\nAn annotation names its layer by ``id`` (its ``layer`` field), so a rename touches nothing\nelse. ``lineweight`` is one of \"hairline\" | \"fine\" | \"medium\" | \"heavy\" (the sheet's four pens);\nabsent = the reader's own width. A hidden layer is not drawn; a locked one is drawn and must\nnot be edited.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "color": {
+          "default": "#334155",
+          "title": "Color",
+          "type": "string"
+        },
+        "linetype": {
+          "default": "continuous",
+          "title": "Linetype",
+          "type": "string"
+        },
+        "lineweight": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lineweight"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "UserLayer",
+      "type": "object"
+    },
+    "Vec2": {
+      "additionalProperties": true,
+      "description": "A 2D point in METERS, image frame (origin top-left, +x right, +y down).",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Vec2",
+      "type": "object"
+    },
+    "ViewMark": {
+      "additionalProperties": true,
+      "description": "An elevation or section mark placed on the plan (1.23.0): a vertical picture plane standing\non the line ``start`` \u2192 ``end``, looking along ``look_deg`` (degrees from +x, in the document\nframe like every direction; the view looks squarely across its line, so the direction only\nchooses the side) for ``depth_m``. ``kind`` is \"section\" | \"elevation\" and is a title, not\ngeometry: a plane that crosses the building cuts it. ``name`` is the tag at the line's ends.\nThe view is DERIVED from the model by whoever draws it and is not stored here.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "end": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "look_deg": {
+          "title": "Look Deg",
+          "type": "number"
+        },
+        "kind": {
+          "default": "section",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "depth_m": {
+          "default": 30.0,
+          "title": "Depth M",
+          "type": "number"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "look_deg"
+      ],
+      "title": "ViewMark",
+      "type": "object"
+    },
+    "Viewport": {
+      "additionalProperties": true,
+      "description": "One view of the building on a sheet (1.22.0).\n\n``kind`` is what it shows: a storey's ``plan``, the ``roof`` plan, or the ``site`` (the lot\nwith the building on it). ``storey`` names the level shown (a ``Level.name``; absent = the\nfirst). The frame ``x_mm``/``y_mm``/``width_mm``/``height_mm`` is on the PAPER, millimetres\nfrom its top-left corner, x right and y down, and is not in the document frame. ``scale`` is\nthe N of 1:N; absent = fit what is shown to the frame. The crop is the part of the plan shown:\nits centre ``crop_center``, a point in the document frame like every other place, and its size\nin metres; absent = all of it. A reader that cannot draw viewports may ignore them: every\nline a viewport shows is in ``levels``.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "default": "plan",
+          "title": "Kind",
+          "type": "string"
+        },
+        "storey": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Storey"
+        },
+        "x_mm": {
+          "default": 0.0,
+          "title": "X Mm",
+          "type": "number"
+        },
+        "y_mm": {
+          "default": 0.0,
+          "title": "Y Mm",
+          "type": "number"
+        },
+        "width_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Width Mm",
+          "type": "number"
+        },
+        "height_mm": {
+          "exclusiveMinimum": 0,
+          "title": "Height Mm",
+          "type": "number"
+        },
+        "scale": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scale"
+        },
+        "crop_center": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vec2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "crop_width_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Crop Width M"
+        },
+        "crop_height_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Crop Height M"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        }
+      },
+      "required": [
+        "id",
+        "width_mm",
+        "height_mm"
+      ],
+      "title": "Viewport",
+      "type": "object"
+    },
+    "Wall": {
+      "additionalProperties": true,
+      "description": "A wall as an ordered POLYLINE (>= 2 points) \u2014 not just start/end, so a single\nphysical wall that jogs is one object, and the mask's true centerline is preserved\nrather than forced to two endpoints.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "polyline": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "minItems": 2,
+          "title": "Polyline",
+          "type": "array"
+        },
+        "thickness_m": {
+          "exclusiveMinimum": 0,
+          "title": "Thickness M",
+          "type": "number"
+        },
+        "height_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height M"
+        },
+        "type": {
+          "default": "interior",
+          "title": "Type",
+          "type": "string"
+        },
+        "source": {
+          "default": "unknown",
+          "title": "Source",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "finish": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finish"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "color2": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color2"
+        },
+        "wainscot_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wainscot M"
+        },
+        "faces": {
+          "items": {
+            "$ref": "#/$defs/WallFace"
+          },
+          "title": "Faces",
+          "type": "array"
+        },
+        "material_params": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scan_confidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scan Confidence"
+        },
+        "ink_support": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ink Support"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Id"
+        },
+        "assembly": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assembly"
+        },
+        "thickness_set_by_person": {
+          "default": false,
+          "title": "Thickness Set By Person",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "polyline",
+        "thickness_m"
+      ],
+      "title": "Wall",
+      "type": "object"
+    },
+    "WallAssembly": {
+      "additionalProperties": true,
+      "description": "A wall type (1.20.0): a named build-up walls reference by ``Wall.assembly``.\n\n``layers`` run from the wall's side \"a\" (the left of its first point \u2192 last point, the side\nconvention ``WallFace`` uses) to side \"b\", and add up to ``thickness_m`` when there are any.\n``poche`` is how a sheet fills the wall (\"solid\" or a hatch: \"diagonal\" | \"cross\" | \"dots\" |\n\"tile\" | \"brick\"); ``fire_rating`` is as the writer stated it, never derived.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "thickness_m": {
+          "exclusiveMinimum": 0,
+          "title": "Thickness M",
+          "type": "number"
+        },
+        "layers": {
+          "items": {
+            "$ref": "#/$defs/WallLayer"
+          },
+          "title": "Layers",
+          "type": "array"
+        },
+        "poche": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Poche"
+        },
+        "fire_rating": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fire Rating"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "thickness_m"
+      ],
+      "title": "WallAssembly",
+      "type": "object"
+    },
+    "WallFace": {
+      "additionalProperties": true,
+      "description": "One SIDE of a wall, or a stretch of it, overriding the wall's own finish field by field (1.2.0).\n\n``side`` \"a\" is the side on your LEFT walking the wall from its first point to its last, looking\ndown on the plan; \"b\" is the other. ``from_m``/``to_m`` are distances along the wall from its\nfirst point (absent = from the start / to the end). A field left absent inherits the wall's; \"\"\n(or 0 for ``wainscot_m``) says explicitly NONE on this stretch. Later faces win where two overlap.",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "side": {
+          "title": "Side",
+          "type": "string"
+        },
+        "finish": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finish"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "color2": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color2"
+        },
+        "wainscot_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wainscot M"
+        },
+        "from_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From M"
+        },
+        "to_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To M"
+        },
+        "material_params": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialParams"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "side"
+      ],
+      "title": "WallFace",
+      "type": "object"
+    },
+    "WallLayer": {
+      "additionalProperties": true,
+      "description": "One material layer of a wall type (1.20.0).",
+      "properties": {
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "material": {
+          "title": "Material",
+          "type": "string"
+        },
+        "thickness_m": {
+          "exclusiveMinimum": 0,
+          "title": "Thickness M",
+          "type": "number"
+        },
+        "function": {
+          "default": "structure",
+          "title": "Function",
+          "type": "string"
+        }
+      },
+      "required": [
+        "material",
+        "thickness_m"
+      ],
+      "title": "WallLayer",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "description": "Extruda Plan Format (EPF) v1.51.0 \u2014 public plan interchange format.",
+  "properties": {
+    "ext": {
+      "additionalProperties": true,
+      "title": "Ext",
+      "type": "object"
+    },
+    "format": {
+      "default": "extruda.plan",
+      "title": "Format",
+      "type": "string"
+    },
+    "version": {
+      "default": "1.51.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "scale": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Scale"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SourceImage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "levels": {
+      "items": {
+        "$ref": "#/$defs/Level"
+      },
+      "title": "Levels",
+      "type": "array"
+    },
+    "bounding_box": {
+      "anyOf": [
+        {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bounding Box"
+    },
+    "total_area_m2": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Total Area M2"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "roofs": {
+      "items": {
+        "$ref": "#/$defs/Roof"
+      },
+      "title": "Roofs",
+      "type": "array"
+    },
+    "cameras": {
+      "items": {
+        "$ref": "#/$defs/StudioCamera"
+      },
+      "title": "Cameras",
+      "type": "array"
+    },
+    "camera_path": {
+      "items": {
+        "$ref": "#/$defs/CameraStop"
+      },
+      "title": "Camera Path",
+      "type": "array"
+    },
+    "tour_viewpoints": {
+      "items": {
+        "$ref": "#/$defs/TourViewpoint"
+      },
+      "title": "Tour Viewpoints",
+      "type": "array"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "repair_log": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Repair Log",
+      "type": "array"
+    },
+    "north_deg": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "North Deg"
+    },
+    "north_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "North Source"
+    },
+    "latitude_deg": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latitude Deg"
+    },
+    "seeded_from": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Seeded From"
+    },
+    "dimension_verdict": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dimension Verdict"
+    },
+    "sheet": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SheetSettings"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tour_look": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TourLook"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "sheet_floor_plans": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sheet Floor Plans"
+    },
+    "source_view": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source View"
+    },
+    "site": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Site"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "brief": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Brief"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "user_layers": {
+      "items": {
+        "$ref": "#/$defs/UserLayer"
+      },
+      "title": "User Layers",
+      "type": "array"
+    },
+    "wall_assemblies": {
+      "items": {
+        "$ref": "#/$defs/WallAssembly"
+      },
+      "title": "Wall Assemblies",
+      "type": "array"
+    },
+    "blocks": {
+      "items": {
+        "$ref": "#/$defs/BlockDef"
+      },
+      "title": "Blocks",
+      "type": "array"
+    },
+    "sheets": {
+      "items": {
+        "$ref": "#/$defs/Sheet"
+      },
+      "title": "Sheets",
+      "type": "array"
+    },
+    "title_block": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TitleBlock"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "cloud_since_rev": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cloud Since Rev"
+    },
+    "daylight": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Daylight"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "default_floor_material": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Default Floor Material"
+    },
+    "default_floor_color": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Default Floor Color"
+    }
+  },
+  "title": "Extruda Plan Format",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://extruda.ai/schemas/plan/1.51.0/extruda-plan.schema.json"
+}

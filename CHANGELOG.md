@@ -4,6 +4,10 @@
 
 1.0.0 was the first version (2026-07). Every later version is additive (SPEC.md section 3): a reader that knows an older version reads a newer file, and ignores what it does not know.
 
+## 1.52.0
+
+(2026-12-22): a drawing with NO source image is now written in the frame the header states. Through 1.51 such a drawing (sketched, or imported from DXF, IFC or a Pascal scene) was written with its internal +y-up numbers unchanged, so another tool drew it upside down; from 1.52 its y is mirrored about 0. No field added, no file becomes invalid: a reader that knows 1.51 reads a 1.52 file correctly, and this library still reads a 1.0-1.51 file with no image as it was written. Also from this version the library's import of a wall with no `height_m` records it as unrecorded (0) rather than 2.7 m, so it stands at its storey's ceiling and the editor shows it as assumed; a plan read keeps its 2.7.
+
 ## 1.51.0
 
 (2026-12-11): `room.type` gains `guest_room`, `core`, `shaft`, `lift_lobby` and `retail_unit` in the documented core vocabulary. The vocabulary is open, so no file becomes invalid; a reader with a closed set reads each as `other` (or, for `guest_room`, as `bedroom`). No field added. Additive (rule 1).

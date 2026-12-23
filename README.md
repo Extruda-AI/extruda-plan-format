@@ -29,7 +29,7 @@ A one-room studio with a door and a window, slightly shortened from
 ```json
 {
   "format": "extruda.plan",
-  "version": "1.51.0",
+  "version": "1.52.0",
   "meta": { "units": "meters", "coordinate_system": "image: origin top-left, +x right, +y down, meters" },
   "levels": [{
     "id": "level_0", "name": "Ground Floor", "elevation_m": 0.0, "ceiling_height_m": 2.7,
@@ -113,7 +113,7 @@ ignore fields it does not know: that is what lets a newer file open in an older 
 
 ### How are versions handled?
 
-Each file says which version it follows (`"version": "1.51.0"`). Within a major version every
+Each file says which version it follows (`"version": "1.52.0"`). Within a major version every
 change is additive: a file valid under an older version stays valid under every newer one and
 means the same thing, and a reader for an older version reads a newer file by ignoring what it
 does not know. A published schema folder is never changed afterwards.

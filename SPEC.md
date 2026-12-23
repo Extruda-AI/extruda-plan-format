@@ -1,6 +1,6 @@
 # Extruda Plan Format (EPF) specification
 
-**Format version 1.51.0** · status: **published** ·
+**Format version 1.52.0** · status: **published** ·
 media type `application/vnd.extruda.plan+json` · file extension `.eplan.json`
 
 EPF is a JSON file that holds one architectural drawing of a building: its storeys, walls, doors
@@ -64,22 +64,24 @@ without drawing anything. `python reader/epf_reader.py file.eplan.json` reports 
 Every document starts with
 
 ```json
-{ "format": "extruda.plan", "version": "1.51.0", ... }
+{ "format": "extruda.plan", "version": "1.52.0", ... }
 ```
 
 `format` is always `"extruda.plan"`. `version` is a semantic version, and these are the promises:
 
 | Change | Bump | Promise |
 |---|---|---|
-| Wording, examples, no change to what a valid document is | **patch** `1.51.Z` | Nothing to do. |
+| Wording, examples, no change to what a valid document is | **patch** `1.52.Z` | Nothing to do. |
 | A new optional field, a new object type, a new vocabulary value, or a stated meaning given to something that had none | **minor** `1.Y.0` | **Additive only.** Every document valid under `1.Y` stays valid under `1.(Y+n)` and means the same thing. A reader for `1.Y` reads a `1.(Y+n)` document by ignoring what it does not know (and keeping it, section 6). A field is never removed, renamed, retyped or given a narrower range within a major. |
 | Anything else | **major** `2.0.0` | A reader MUST refuse a document whose major version is higher than it understands, rather than misread it. |
 
 One kind of minor change needs care from readers: a minor version MAY give a meaning to data an
 older version left unstated, but MUST say, in the CHANGELOG, how a reader treats documents written
-before it. EPF has done this once: through 1.2 `bounding_box` was carried in Extruda's internal
-frame, and from 1.3.0 it is in the document frame like every other point, so a reader reads the box
-of a document older than 1.3.0 as written.
+before it. EPF has done this twice. Through 1.2 `bounding_box` was carried in Extruda's internal
+frame; from 1.3.0 it is in the document frame like every other point, so a reader reads the box
+of a document older than 1.3.0 as written. Through 1.51 a drawing with no source image was written
++y up; from 1.52.0 it is +y down like every other (section 4), so a reader reads a document older
+than 1.52.0 with no `source.image_height_px` as +y up.
 
 **Schemas never change once published.** `schema/<version>/` is written once, when that version is
 released, and is never edited afterwards. Its `$id` is
@@ -109,12 +111,17 @@ up (Extruda's does) mirror about the image height `H = image_height_px / pixels_
 `y_document = H − y_internal`, a direction is negated, and an arc's sense and a left/right
 handedness swap.
 
-> **Known deviation in 1.51.0 and earlier.** When a drawing has no source image (one sketched from
-> scratch, or imported from another format), Extruda's writer has no `H` to mirror about and writes
-> its internal +y-up numbers unchanged, although `meta.coordinate_system` says +y down. A reader
-> should therefore read a document of version 1.51.0 or earlier that has no
-> `source.image_height_px` as +y up. A later version fixes the writer; files already written stay
-> readable under this rule.
+**A drawing with no source image** (one sketched from scratch, or imported from another format)
+has no page and no `H`. Such a document is still in the frame above, +y down, with its y mirrored
+about 0 instead: `y_document = −y_internal`, and directions, arc senses and handedness change as
+under any mirror. Its origin is the drawing's own, so its y values are mostly negative. A reader
+needs to do nothing special: the orientation is right, and only the origin is arbitrary.
+
+> **Before 1.52.0.** Extruda's writer through 1.51.0 did not mirror a drawing with no source image:
+> it wrote its internal +y-up numbers under a `meta.coordinate_system` that says +y down. A
+> document with `version` below 1.52.0 and no `source.image_height_px` is therefore drawn upside
+> down if read as the header says. Read it with its y negated (Extruda's reader does this by
+> version).
 
 **Placing a storey on its page.** A sheet that prints several storeys side by side is read storey
 by storey and the storeys are stacked. `Level.sheet_transform` records each storey's move

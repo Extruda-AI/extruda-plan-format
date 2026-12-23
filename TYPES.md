@@ -1,8 +1,8 @@
-# EPF 1.51.0: every type and field
+# EPF 1.52.0: every type and field
 
 <!-- GENERATED from the models Extruda reads and writes this format with. Do not edit by hand: a change belongs in those models, and this page is regenerated from them. -->
 
-The normative definitions are SPEC.md and the JSON Schema in `schema/1.51.0/extruda-plan.schema.json`. This page lists the same types for people.
+The normative definitions are SPEC.md and the JSON Schema in `schema/1.52.0/extruda-plan.schema.json`. This page lists the same types for people.
 Every object also has `ext` (a map of namespaced extension data, SPEC.md section 7) and may carry fields not listed here (SPEC.md section 6); neither is repeated below.
 
 Lengths are metres, angles degrees, points are [Vec2](#vec2) in the document frame (SPEC.md section 4). "absent" means the field may be left out or written as `null`.
@@ -16,7 +16,7 @@ The root Extruda Plan Format document.
 | field | type | required | default | limits | meaning |
 |---|---|---|---|---|---|
 | `format` | string |  | `"extruda.plan"` |  |  |
-| `version` | string |  | `"1.51.0"` |  |  |
+| `version` | string |  | `"1.52.0"` |  |  |
 | `meta` | [Meta](#meta) |  |  |  |  |
 | `scale` | [Scale](#scale) or absent |  | `null` |  |  |
 | `source` | [SourceImage](#sourceimage) or absent |  | `null` |  |  |
